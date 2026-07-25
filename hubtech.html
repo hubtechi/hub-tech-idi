@@ -67,19 +67,14 @@
 
   .mark-wrap{
     width:150px;
-    height:160px;
-    margin-bottom:18px;
+    margin-bottom:10px;
     filter:drop-shadow(0 0 18px rgba(227,6,19,.45));
   }
 
-  .mark path{
-    fill:none;
-    stroke:var(--red);
-    stroke-width:9;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    stroke-dasharray:1400;
-    stroke-dashoffset:0;
+  .mark-wrap img{
+    width:100%;
+    height:auto;
+    display:block;
   }
 
   .wordmark{
@@ -149,36 +144,37 @@
   /* ---------- orchestrated reveal (respects reduced motion) ---------- */
   @media (prefers-reduced-motion: no-preference){
 
-    .mark path{
-      animation:draw 1.6s cubic-bezier(.65,0,.35,1) .2s both,
-                pulse 3.5s ease-in-out 2s infinite;
+    .mark-wrap{
+      opacity:0;
+      transform:scale(.85);
+      animation:reveal 1s cubic-bezier(.16,1,.3,1) .2s forwards,
+                pulse 3.5s ease-in-out 1.4s infinite;
     }
 
     .wordmark{
       opacity:0;
       transform:translateY(10px);
-      animation:rise .7s ease-out 1.5s forwards;
+      animation:rise .7s ease-out 1s forwards;
     }
 
     .roles{
       opacity:0;
-      animation:fade .6s ease-out 2s forwards;
+      animation:fade .6s ease-out 1.5s forwards;
     }
 
     .divider{
       width:0;
-      animation:grow .5s ease-out 2.3s forwards;
+      animation:grow .5s ease-out 1.8s forwards;
     }
 
     .contact{
       opacity:0;
-      animation:fade .6s ease-out 2.6s forwards;
+      animation:fade .6s ease-out 2.1s forwards;
     }
   }
 
-  @keyframes draw{
-    from{ stroke-dashoffset:1400; }
-    to{ stroke-dashoffset:0; }
+  @keyframes reveal{
+    to{ opacity:1; transform:scale(1); }
   }
 
   @keyframes pulse{
@@ -212,22 +208,7 @@
 <main class="card">
 
   <div class="mark-wrap">
-    <svg class="mark" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
-      <path d="
-        M45,150
-        C40,110 55,70 90,58
-        C118,48 132,68 122,92
-        C112,116 78,120 70,140
-        C64,155 66,170 66,205
-
-        M66,140
-        C90,120 118,95 148,72
-        C172,53 198,50 205,68
-        C212,86 194,104 170,114
-        C150,122 132,138 138,164
-        C144,190 168,196 188,180
-      "/>
-    </svg>
+    <img src="hubtech-logo.png" alt="hub!tech logo">
   </div>
 
   <h1 class="wordmark">hub<span class="bang">!</span>tech</h1>
@@ -237,7 +218,7 @@
   <div class="divider"></div>
 
   <div class="contact">
-    <a href="mailto: herbertrwothomio323@gmail.com">herbertrwothomio323@gmail.com</a>
+    <a href="mailto:hello@hubtech.io">hello@hubtech.io</a>
     <span class="sep">/</span>
     <a href="#">linkedin.com/in/hubtech</a>
   </div>
@@ -246,4 +227,5 @@
 
 </body>
   </html>
-  
+
+    
