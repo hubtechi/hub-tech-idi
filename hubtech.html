@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hub!tech</title>
+<style>
+
+  :root{
+    --black:#060606;
+    --black-2:#111111;
+    --red:#e30613;
+    --red-dim:#5c0710;
+    --white:#f5f4f0;
+    --grey:#6f6f6f;
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  html,body{
+    height:100%;
+    background:var(--black);
+    color:var(--white);
+    font-family:"Futura","Century Gothic","Avenir Next",Avenir,Arial,sans-serif;
+    overflow:hidden;
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  /* faint radial glow behind everything */
+  body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at 50% 38%, rgba(227,6,19,0.16), transparent 55%);
+    pointer-events:none;
+  }
+
+  /* grain texture for a premium, non-flat black */
+  .noise{
+    position:absolute;
+    inset:0;
+    opacity:.05;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    padding:8vh 8% ;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .mark-wrap{
+    width:150px;
+    height:160px;
+    margin-bottom:18px;
+    filter:drop-shadow(0 0 18px rgba(227,6,19,.45));
+  }
+
+  .mark path{
+    fill:none;
+    stroke:var(--red);
+    stroke-width:9;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:0;
+  }
+
+  .wordmark{
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--white);
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .wordmark .bang{
+    color:var(--red);
+  }
+
+  .roles{
+    margin-top:14px;
+    font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:4px;
+    color:var(--grey);
+    opacity:1;
+  }
+
+  .roles .dot{
+    color:var(--red);
+    margin:0 4px;
+  }
+
+  .divider{
+    width:46px;
+    height:2px;
+    background:var(--red);
+    margin:26px 0;
+    opacity:1;
+  }
+
+  .contact{
+    font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size:12px;
+    letter-spacing:1px;
+    color:var(--grey);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    opacity:1;
+  }
+
+  .contact a{
+    color:var(--white);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+
+  .contact a:hover, .contact a:focus-visible{
+    color:var(--red);
+    border-color:var(--red);
+  }
+
+  .contact .sep{
+    color:var(--red-dim);
+  }
+
+  /* ---------- orchestrated reveal (respects reduced motion) ---------- */
+  @media (prefers-reduced-motion: no-preference){
+
+    .mark path{
+      animation:draw 1.6s cubic-bezier(.65,0,.35,1) .2s both,
+                pulse 3.5s ease-in-out 2s infinite;
+    }
+
+    .wordmark{
+      opacity:0;
+      transform:translateY(10px);
+      animation:rise .7s ease-out 1.5s forwards;
+    }
+
+    .roles{
+      opacity:0;
+      animation:fade .6s ease-out 2s forwards;
+    }
+
+    .divider{
+      width:0;
+      animation:grow .5s ease-out 2.3s forwards;
+    }
+
+    .contact{
+      opacity:0;
+      animation:fade .6s ease-out 2.6s forwards;
+    }
+  }
+
+  @keyframes draw{
+    from{ stroke-dashoffset:1400; }
+    to{ stroke-dashoffset:0; }
+  }
+
+  @keyframes pulse{
+    0%,100%{ filter:drop-shadow(0 0 10px rgba(227,6,19,.35)); }
+    50%{ filter:drop-shadow(0 0 22px rgba(227,6,19,.65)); }
+  }
+
+  @keyframes rise{
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  @keyframes fade{
+    to{ opacity:1; }
+  }
+
+  @keyframes grow{
+    to{ width:46px; }
+  }
+
+  @media (max-width:420px){
+    .wordmark{ font-size:32px; }
+    .mark-wrap{ width:120px; height:130px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<main class="card">
+
+  <div class="mark-wrap">
+    <svg class="mark" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="
+        M45,150
+        C40,110 55,70 90,58
+        C118,48 132,68 122,92
+        C112,116 78,120 70,140
+        C64,155 66,170 66,205
+
+        M66,140
+        C90,120 118,95 148,72
+        C172,53 198,50 205,68
+        C212,86 194,104 170,114
+        C150,122 132,138 138,164
+        C144,190 168,196 188,180
+      "/>
+    </svg>
+  </div>
+
+  <h1 class="wordmark">hub<span class="bang">!</span>tech</h1>
+
+  <p class="roles">DEVELOPER <span class="dot">·</span> INVESTOR <span class="dot">·</span> INNOVATOR</p>
+
+  <div class="divider"></div>
+
+  <div class="contact">
+    <a href="mailto: herbertrwothomio323@gmail.com">herbertrwothomio323@gmail.com</a>
+    <span class="sep">/</span>
+    <a href="#">linkedin.com/in/hubtech</a>
+  </div>
+
+</main>
+
+</body>
+  </html>
+  
