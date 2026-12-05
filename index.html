@@ -66,10 +66,11 @@
   }
 
   .mark-wrap{
-    width:150px;
-    margin-bottom:10px;
-    filter:drop-shadow(0 0 18px rgba(227,6,19,.45));
-  }
+  width:150px;
+  margin-bottom:35px;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 18px rgba(227,6,19,.45));
+}
 
   .mark-wrap img{
     width:100%;
@@ -90,14 +91,23 @@
     color:var(--red);
   }
 
-  .roles{
-    margin-top:14px;
-    font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
-    font-size:11px;
-    letter-spacing:4px;
-    color:var(--grey);
-    opacity:1;
-  }
+.roles{
+  margin-top:10px;
+  font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  font-size:12px;
+  letter-spacing:2px;
+  line-height:2;
+  color:var(--white);
+  opacity:1;
+  max-width:100%;
+  text-align:center;
+}
+
+.highlight-dream,
+.highlight-develop{
+  color:#00BFFF;
+  font-weight:700;
+}
 
   .roles .dot{
     color:var(--red);
@@ -194,20 +204,22 @@
     to{ width:46px; }
   }
 
-  @media (max-width:420px){
-    .wordmark{ font-size:32px; }
-    .mark-wrap{ width:120px; height:130px; }
+@media (max-width:420px){
+  .card{
+    padding:6vh 6%;
   }
 
-  .roles {
-  color: #ffffff;
-}
+  .mark-wrap{
+    width:120px;
+    margin-bottom:30px;
+  }
 
-.highlight-dream,
-.highlight-develop {
-  color: #00BFFF;
-  font-weight: 700;
-    }
+  .roles{
+    font-size:11px;
+    letter-spacing:1px;
+    line-height:2;
+  }
+}
   
 </style>
 </head>
@@ -220,12 +232,15 @@
   <div class="mark-wrap">
     <img src="hubtech-logo.png" alt="hub!tech logo">
   </div>
-<br>
-  <p class="roles">
+<div class="mark-wrap">
+  <img src="hubtech-logo.png" alt="hub!tech logo">
+</div>
+
+<p class="roles">
   Lets <span class="highlight-dream">Dream</span>
   Design and
   <span class="highlight-develop">Develop</span>
-  </p>
+</p>
   
 <!--
   <div class="divider"></div>
