@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HubTech | IT Services</title>
+
+<style>
+:root {
+    --black: #060606;
+    --panel: #101010;
+    --blue: #00BFFF;
+    --green: #00ff80;
+    --white: #f5f4f0;
+    --grey: #777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    color: var(--green);
+    font-family: "SF Mono", Consolas, monospace;
+    min-height: 100vh;
+    padding: 35px 8%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e30613;
+}
+
+.home {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.home:hover {
+    color: var(--blue);
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    color: var(--blue);
+    font-size: clamp(27px, 5vw, 45px);
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--green);
+    line-height: 2;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.terminal {
+    background: var(--panel);
+    border: 1px solid #222;
+    border-left: 3px solid var(--blue);
+    padding: 25px;
+    min-height: 220px;
+    margin-bottom: 35px;
+    line-height: 2.2;
+    font-size: 13px;
+}
+
+.terminal-heading {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.line {
+    opacity: 0;
+    animation: appear .5s forwards;
+}
+
+.line:nth-child(2) { animation-delay: .5s; }
+.line:nth-child(3) { animation-delay: 1.2s; }
+.line:nth-child(4) { animation-delay: 1.9s; }
+.line:nth-child(5) { animation-delay: 2.6s; }
+.line:nth-child(6) { animation-delay: 3.3s; }
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.service-button {
+    display: block;
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid #292929;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.service-button:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(0,191,255,.12);
+}
+
+.service-button h2 {
+    color: var(--blue);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.service-button p {
+    color: var(--green);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.arrow {
+    display: block;
+    color: var(--blue);
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: var(--grey);
+    font-size: 10px;
+    margin-top: 65px;
+}
+
+@media(max-width:600px) {
+    body { padding: 25px 6%; }
+
+    header { margin-bottom: 45px; }
+
+    .buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal {
+        padding: 18px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">hub<span>!</span>tech</div>
+    <a href="index.html" class="home">← HOME</a>
+</header>
+
+<main class="container">
+
+    <h1>HUBTECH IT SERVICES</h1>
+
+    <p class="subtitle">
+        Technology. Creativity. Innovation.<br>
+        Solutions designed to move your business forward.
+    </p>
+
+    <div class="terminal">
+
+        <div class="terminal-heading">
+            root@hubtech:~$ initializing_services
+        </div>
+
+        <div class="line">> Loading digital solutions...</div>
+        <div class="line">> Connecting technology and creativity...</div>
+        <div class="line">> Preparing business solutions...</div>
+        <div class="line">> All systems operational.</div>
+        <div class="line">> Select a destination below.</div>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="services-offered.html" class="service-button">
+            <h2>01. SERVICES OFFERED</h2>
+            <p>
+                Explore the technology and digital
+                services available at HubTech.
+            </p>
+            <span class="arrow">[ EXPLORE SERVICES → ]</span>
+        </a>
+
+        <a href="service-information.html" class="service-button">
+            <h2>02. SERVICE INFORMATION</h2>
+            <p>
+                Understand our services, their
+                benefits and how they work.
+            </p>
+            <span class="arrow">[ LEARN MORE → ]</span>
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 HUBTECH | DREAM. DESIGN. DEVELOP.
+</footer>
+
+</body>
+</html>
