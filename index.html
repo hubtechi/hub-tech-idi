@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hub!tech</title>
+<title>hub!tech | Web design and IT services in Uganda</title>
+<meta name="description" content="hubtech designs and builds websites and provides computer and IT support in Uganda.">
+<link rel="icon" type="image/png" href="hubtech-logo.png">
 <style>
 
   :root{
@@ -236,12 +238,36 @@
     transition: all .3s ease;
 }
 
+.enter-hubtech:focus-visible {
+    outline: 2px solid #00BFFF;
+    outline-offset: 4px;
+}
+
 .enter-hubtech:hover {
     background: var(--red);
     box-shadow: 0 0 20px rgba(227,6,19,.35);
 }
 
   
+
+/* legal footer */
+.home-footer{
+  position:absolute;
+  left:0; right:0; bottom:14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px 18px;
+  padding:0 6%;
+  font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  font-size:11px;
+  line-height:1.8;
+  color:#8f8f8f;
+  text-align:center;
+}
+.home-footer a{ color:var(--white); text-decoration:none; }
+.home-footer a:hover, .home-footer a:focus-visible{ color:#00BFFF; text-decoration:underline; }
+
 </style>
 </head>
 <body>
@@ -262,22 +288,20 @@
 
   
 <a href="services.html" class="enter-hubtech">
-    CLICK→
+    ENTER SITE &rarr;
 </a>
 
-<!--
-  <div class="divider"></div>
-
-  <div class="contact">
-    <a href="mailto:hello@hubtech.io">hello@hubtech.io</a>
-    <span class="sep">/</span>
-    <a href="#"> </a>
-  </div>
-  -->
 
 </main>
 
-</body>
-  </html>
 
-    
+<footer class="home-footer">
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="cookies.html">Cookies</a>
+  <a href="refunds.html">Refunds</a>
+  <a href="contact.html">Contact</a>
+</footer>
+
+</body>
+</html>
